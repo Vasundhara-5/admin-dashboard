@@ -17,13 +17,11 @@ let products = [
 ];
 
 // GET USERS
-
 app.get("/users", (req, res) => {
   res.json(users);
 });
 
 // ADD USER
-
 app.post("/users", (req, res) => {
   const newUser = {
     id: users.length + 1,
@@ -32,31 +30,24 @@ app.post("/users", (req, res) => {
   };
 
   users.push(newUser);
-
   res.json(newUser);
 });
 
 // DELETE USER
-
 app.delete("/users/:id", (req, res) => {
   const id = parseInt(req.params.id);
-
   users = users.filter((user) => user.id !== id);
 
   res.json({ message: "User deleted successfully" });
 });
-// UPDATE USER
 
+// UPDATE USER
 app.put("/users/:id", (req, res) => {
   const id = parseInt(req.params.id);
 
   users = users.map((user) =>
     user.id === id
-      ? {
-          ...user,
-          name: req.body.name,
-          email: req.body.email,
-        }
+      ? { ...user, name: req.body.name, email: req.body.email }
       : user
   );
 
@@ -64,11 +55,13 @@ app.put("/users/:id", (req, res) => {
 });
 
 // PRODUCTS
-
 app.get("/products", (req, res) => {
   res.json(products);
 });
 
-app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
+// ✅ FIXED PORT
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
